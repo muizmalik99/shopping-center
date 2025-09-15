@@ -1,42 +1,30 @@
-import { Product } from "@/types/types";
+// import { Product } from "@/types/types";
 
-export async function listProducts(params?: { tag?: string }) {
-  const url = new URL(
-    "/api/products",
-    typeof window === "undefined" ? "http://localhost" : window.location.origin
-  );
-  if (params?.tag) url.searchParams.set("tag", params.tag);
-  const res = await fetch(url.toString(), {
-    next: { revalidate: 3600 },
-  });
-  if (!res.ok) throw new Error("Failed to fetch products");
-  return (await res.json()) as Product[];
-}
+// export async function listProducts(params?: {
+//   tag?: string;
+//   category?: string;
+//   q?: string;
+//   min?: number;
+//   max?: number;
+//   sortBy?: "price" | "name" | "reviews" | "id";
+// }): Promise<Product[]> {
+//   const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+//   if (!baseUrl) throw new Error("NEXT_PUBLIC_API_URL is not defined");
+// console.log("nnnnn",base)
+//   const query = new URLSearchParams();
+//   if (params?.tag) query.append("tag", params.tag);
+//   if (params?.category) query.append("category", params.category);
+//   if (params?.q) query.append("q", params.q);
+//   if (params?.min !== undefined) query.append("min", params.min.toString());
+//   if (params?.max !== undefined) query.append("max", params.max.toString());
+//   if (params?.sortBy) query.append("sortBy", params.sortBy);
 
-export async function getProduct(id: number | string) {
-  const res = await fetch(`/api/products/${id}`, {
-    next: { revalidate: 3600 },
-  });
-  if (!res.ok) throw new Error("Failed to fetch product");
-  return (await res.json()) as Product;
-}
+//   const url = `${baseUrl}/api/products${query.toString() ? `?${query}` : ""}`;
 
-export async function createProduct(input: {
-  name: string;
-  price: number;
-  image: string;
-  category: string;
-  description: string;
-  stock?: number;
-}) {
-  const res = await fetch("/api/products", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(input),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || "Failed to create product");
-  }
-  return (await res.json()) as Product;
-}
+//   console.log("Fetching products from:", url);
+
+//   const res = await fetch(url, { next: { revalidate: 3600 } });
+//   if (!res.ok) throw new Error(`Failed to fetch products: ${res.statusText}`);
+
+//   return res.json();
+// }

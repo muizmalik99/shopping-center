@@ -1,29 +1,12 @@
-"use client";
-
-import { useCallback, memo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ShoppingCart } from "lucide-react";
-import { useCart } from "@/contexts/CartContext";
 import { Product } from "@/types/types";
+import CardButtons from "./CardButtons";
 
-const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
-  const { addToCart } = useCart();
-  const router = useRouter();
-  const [clicked, setClicked] = useState(false);
-  const handleAddToCart = useCallback(() => {
-    setClicked(true);
-    addToCart(product);
-    if (onAddToCart) {
-      onAddToCart(product);
-    }
-  }, [addToCart, onAddToCart, product]);
+interface ProductCardServerProps {
+  product: Product;
+}
 
-  const handleBuyNow = useCallback(() => {
-    addToCart(product);
-    router.push("/checkout");
-  }, [addToCart, product, router]);
-
+const ProductCard = ({ product }: ProductCardServerProps) => {
   return (
     <div className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden group">
       <div className="relative overflow-hidden">
@@ -59,31 +42,11 @@ const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
           <div className="text-lg font-bold text-yellow-600">
             ${product.price}
           </div>
-          <div className="flex space-x-2">
-            <button
-              onClick={handleAddToCart}
-              className={`transition-colors flex items-center space-x-2 cursor-pointer ${
-                clicked ? "text-blue-500" : "text-yellow-700"
-              }`}
-            >
-              <ShoppingCart className="h-5 w-5" />
-            </button>
-            <button
-              onClick={handleBuyNow}
-              className="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition-colors flex items-center space-x-2 cursor-pointer }"
-            >
-              <span>Buy Now</span>
-            </button>
-          </div>
+          <CardButtons product={product} />
         </div>
       </div>
     </div>
   );
 };
 
-export default memo(ProductCard);
-
-interface ProductCardProps {
-  product: Product;
-  onAddToCart?: (product: Product) => void;
-}
+export default ProductCard;
