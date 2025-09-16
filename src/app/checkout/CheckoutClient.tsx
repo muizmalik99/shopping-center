@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useState } from "react";
+import { useActionState, useEffect, useMemo } from "react";
 import { useCart } from "@/contexts/CartContext";
 import Link from "next/link";
 
@@ -20,13 +20,6 @@ export default function CheckoutClient({
   ) => Promise<CheckoutActionState>;
 }) {
   const { cartItems, total, clearCart } = useCart();
-
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [address, setAddress] = useState("");
-  const [contact, setContact] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | undefined>(undefined);
 
   const serializedCart = useMemo(
     () =>
@@ -49,10 +42,6 @@ export default function CheckoutClient({
   useEffect(() => {
     if (state?.success) {
       clearCart();
-      setMessage(`Order placed successfully! Order ID: ${state.orderId}`);
-      if (state.previewUrl) setPreviewUrl(state.previewUrl);
-    } else if (state?.error) {
-      setMessage(state.error);
     }
   }, [state, clearCart]);
 
@@ -69,8 +58,6 @@ export default function CheckoutClient({
             </label>
             <input
               type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
               required
               name="name"
               className="mt-1 block w-full p-2 border border-gray-300 rounded-md text-black"
@@ -82,8 +69,6 @@ export default function CheckoutClient({
             </label>
             <input
               type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
               required
               name="email"
               className="mt-1 block w-full p-2 border border-gray-300 rounded-md text-black"
@@ -95,8 +80,6 @@ export default function CheckoutClient({
             </label>
             <input
               type="tel"
-              value={contact}
-              onChange={(e) => setContact(e.target.value)}
               required
               name="contact"
               className="mt-1 block w-full p-2 border border-gray-300 rounded-md text-black"
@@ -107,8 +90,6 @@ export default function CheckoutClient({
               Address
             </label>
             <textarea
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
               required
               name="address"
               className="mt-1 block w-full p-2 border border-gray-300 rounded-md text-black"
@@ -126,21 +107,27 @@ export default function CheckoutClient({
           >
             {pending ? "Placing Order..." : "Place Order"}
           </button>
-          {message && (
+          {(state?.success || state?.error) && (
             <div className="text-center text-sm text-gray-700">
-              <p>{message}</p>
-              {typeof previewUrl === "string" && (
-                <p>
-                  Email preview:{" "}
-                  <Link
-                    className="text-yellow-600 underline"
-                    href={previewUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Open
-                  </Link>
-                </p>
+              {state?.success ? (
+                <>
+                  <p>Order placed successfully! Order ID: {state.orderId}</p>
+                  {typeof state.previewUrl === "string" && (
+                    <p>
+                      Email preview:{" "}
+                      <Link
+                        className="text-yellow-600 underline"
+                        href={state.previewUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Open
+                      </Link>
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p>{state?.error}</p>
               )}
             </div>
           )}

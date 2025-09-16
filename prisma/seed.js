@@ -3,7 +3,11 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
+  const existing = await prisma.product.findMany({ select: { name: true, image: true } });
+  const existingKey = new Set(existing.map((p) => `${p.name}||${p.image}`));
+
   await prisma.product.createMany({
+    skipDuplicates: true,
     data: [
       {
         name: "Men's T-Shirt",

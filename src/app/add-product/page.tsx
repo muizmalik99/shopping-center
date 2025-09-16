@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Save } from "lucide-react";
+import dynamic from "next/dynamic";
 import FileUpload from "@/app/add-product/FileUpload";
 import ProductInput from "./ProductInput";
-import { createProduct } from "@/lib/api/products";
+import { createProduct } from "@/app/api/products/client";
 
-export default function AddProductPage() {
+function AddProductPage() {
   const [formData, setFormData] = useState(initialForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [imagePreview, setImagePreview] = useState("");
@@ -32,6 +33,7 @@ export default function AddProductPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+
     try {
       await createProduct({
         name: formData.name,
@@ -168,6 +170,8 @@ export default function AddProductPage() {
     </div>
   );
 }
+
+export default dynamic(() => Promise.resolve(AddProductPage), { ssr: false });
 interface ProductForm {
   name: string;
   price: string;

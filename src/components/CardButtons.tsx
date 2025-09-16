@@ -28,7 +28,7 @@ const CardButtons = ({ product, onAddToCart }: CardButtonProps) => {
   }, [addToCart, product, router]);
 
   return (
-    <div className="relative bottom-4 right-4 flex items-center justify-center gap-2">
+    <div className="flex items-center gap-2">
       <button
         onClick={handleAddToCart}
         className={`transition-colors flex items-center space-x-2 cursor-pointer ${

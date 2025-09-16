@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
 import CategorySection from "@/components/CategorySection";
 import BrandLogos from "@/components/BrandLogos";
-import { getProductsServer } from "./api/products/route";
+import { getProductsServer } from "./api/server";
 
 export default async function Home() {
   const allProducts = await getProductsServer();

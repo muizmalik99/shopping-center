@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getFileUrl } from '@/lib/multer';
+import { getFileUrl } from '../multer';
 import fs from 'fs';
 import path from 'path';
 
